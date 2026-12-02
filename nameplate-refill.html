@@ -127,7 +127,7 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <p class="note">「注文する」を押すとメールアプリが開きます。内容を確認して送信してください。データ持ち込みの方は、そのメールにデータを添付してください。</p>
 
 </div>
-<p style="margin:0"><a href="/" style="display:block;max-width:420px;margin:28px auto 0;background:#fff;border:1px solid #6e4b2a;color:#6e4b2a;text-decoration:none;font-weight:bold;font-size:1em;padding:14px;border-radius:6px;text-align:center">← トップページへ戻る</a></p>
+<p style="margin:0"><a href="/" onclick="if (window.history.length > 1) { window.history.back(); return false; }" style="display:block;max-width:420px;margin:28px auto 0;background:#fff;border:1px solid #6e4b2a;color:#6e4b2a;text-decoration:none;font-weight:bold;font-size:1em;padding:14px;border-radius:6px;text-align:center">← 前のページへ戻る</a></p>
 </main>
 <script>
 var state = { plate: "ゴールド", plateClass: "p-gold", design: "桜柄", designColor: "黒", font: "ゴシック体", fontClass: "f-gothic"};

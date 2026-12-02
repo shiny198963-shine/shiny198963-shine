@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何でもお見積りフォーム（試作） | 株式会社シャイニー</title>
+<style>
+* { box-sizing: border-box;}
+body { font-family: sans-serif; line-height: 1.8; margin: 0; color: #2b2b2b; background: #faf7f1;}
+header { background: #b3874a; color: #fff; padding: 28px 16px; text-align: center;}
+header h1 { margin: 0; font-size: 1.4em; letter-spacing:.08em;}
+header p { margin: 6px 0 0; font-size:.9em; opacity:.9;}
+.trial { background: #6e4b2a; color: #fff; text-align: center; padding: 6px 12px; font-size:.85em;}
+main { padding: 8px 16px 48px;}
+.wrap { max-width: 720px; margin: 0 auto;}
+h2 { font-size: 1.15em; border-left: 6px solid #b3874a; padding-left: 10px; margin: 34px 0 12px;}
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;}
+.opt { background: #fff; border: 2px solid #e7dbc4; border-radius: 6px; padding: 12px; cursor: pointer; text-align: center;}
+.opt.sel { border-color: #6e4b2a; background: #f4ecdc; font-weight: bold;}
+.opt small { display: block; font-weight: normal; color: #666;}
+label.flabel { display: block; margin: 14px 0 4px; font-weight: bold; font-size:.95em;}
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; background: #fff;}
+textarea { min-height: 80px;}
+.size-row { display: flex; gap: 10px; align-items: center;}
+.size-row input { max-width: 140px;}
+.caution { background: #f4ecdc; border: 1px solid #e7dbc4; border-radius: 6px; padding: 12px 16px; font-size:.92em; margin: 14px 0;}
+.summary { background: #f4ecdc; border: 1px solid #e7dbc4; border-radius: 6px; padding: 16px 20px; white-space: pre-wrap; font-size:.95em;}
+button.order { display: block; width: 100%; margin-top: 18px; padding: 16px; font-size: 1.1em; font-weight: bold; color: #fff; background: #b3874a; border: none; border-radius: 6px; cursor: pointer;}
+button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font-size:.95em; background: #fff; border: 1px solid #6e4b2a; color: #6e4b2a; border-radius: 6px; cursor: pointer;}
+.note { font-size:.85em; color: #666;}
+.err { color: #b00020; font-size:.9em; min-height: 1.4em;}
+</style>
+</head>
+<body>
+<header>
+<h1>株式会社シャイニー</h1>
+<p>何でもお見積りフォーム</p>
+</header>
+<div class="trial">これは試作ページです</div>
+<main>
+<div class="wrap">
+
+<p>「こんなもの、作れる？」というご相談のためのフォームです。決まっていないところは「お任せ・相談」を選んでいただければ、こちらからご提案します。<strong>お見積りは無料です。</strong></p>
+<div class="caution">※ 材料の入荷状況により、価格は変動する場合があります。お見積りは、その時点での価格となります。</div>
+
+<h2>1. 作りたいもの</h2>
+<div class="opts" id="items">
+<div class="opt sel" data-v="銘板・看板">銘板・看板</div>
+<div class="opt" data-v="名札">名札</div>
+<div class="opt" data-v="キーホルダー">キーホルダー</div>
+<div class="opt" data-v="表彰・記念品">表彰・記念品</div>
+<div class="opt" data-v="その他・相談したい">その他・相談したい</div>
+</div>
+
+<label class="flabel" for="file">品物の画像（あれば）</label>
+<input type="file" id="file" accept="image/*,.pdf">
+<p class="note">参考写真や手書きのイメージでもOKです。※ ファイルはこのページからは送れません。「送信する」で開くメールに、このファイルを添付して送信してください。</p>
+
+<h2>2. サイズ</h2>
+<div class="opts" id="sizeMode">
+<div class="opt sel" data-v="指定する">サイズを指定する</div>
+<div class="opt" data-v="お任せ・相談">お任せ・相談</div>
+</div>
+<div class="size-row" style="margin-top:12px">
+<span>縦</span><input type="number" id="sizeH" min="1" placeholder="例：50"><span>mm × 横</span><input type="number" id="sizeW" min="1" placeholder="例：150"><span>mm</span>
+</div>
+
+<h2>3. 素材</h2>
+<div class="opts" id="materials">
+<div class="opt" data-v="真鍮">真鍮</div>
+<div class="opt" data-v="ステンレス">ステンレス</div>
+<div class="opt" data-v="アルミ">アルミ</div>
+<div class="opt" data-v="アクリル">アクリル</div>
+<div class="opt" data-v="木">木</div>
+<div class="opt" data-v="革">革</div>
+<div class="opt sel" data-v="お任せ">お任せ<small>用途に合わせて提案します</small></div>
+</div>
+<p class="note">素材の特徴は <a href="/materials">素材一覧ページ</a> でご覧いただけます。</p>
+
+<h2>4. デザイン</h2>
+<div class="opts" id="designs">
+<div class="opt" data-v="データ持ち込み">データ持ち込み<small>AI・PDF・画像など</small></div>
+<div class="opt" data-v="手書き・写真で持ち込み">手書き・写真で持ち込み<small>イメージを送ってください</small></div>
+<div class="opt sel" data-v="お任せ">お任せ<small>デザインから依頼</small></div>
+</div>
+<label class="flabel" for="moji">入れたい文字・ロゴ（任意）</label>
+<input type="text" id="moji" placeholder="例：会社名とロゴを入れたい">
+
+<h2>5. 数量・納期・予算</h2>
+<label class="flabel" for="qty">数量</label>
+<input type="number" id="qty" value="1" min="1" max="9999" style="max-width:140px"> 個
+<label class="flabel">希望納期</label>
+<div class="opts" id="deadlines">
+<div class="opt" data-v="急ぎ">急ぎ</div>
+<div class="opt sel" data-v="通常">通常</div>
+<div class="opt" data-v="相談したい">相談したい</div>
+</div>
+<label class="flabel" for="budget">ご予算の目安（任意）</label>
+<select id="budget">
+<option value="未定（相談したい）">未定（相談したい）</option>
+<option value="〜1万円">〜1万円</option>
+<option value="1万〜3万円">1万〜3万円</option>
+<option value="3万〜5万円">3万〜5万円</option>
+<option value="5万円以上">5万円以上</option>
+</select>
+<label class="flabel" for="use">用途（任意）</label>
+<input type="text" id="use" placeholder="例：店舗の看板、イベントの記念品など">
+
+<h2>6. お客様情報</h2>
+<label class="flabel" for="uname">お名前（必須）</label>
+<input type="text" id="uname" placeholder="例：山田 太郎">
+<label class="flabel" for="company">会社名（任意）</label>
+<input type="text" id="company">
+<label class="flabel" for="umail">メールアドレス（必須）</label>
+<input type="email" id="umail" placeholder="例：example@mail.jp">
+<label class="flabel" for="utel">電話番号（任意）</label>
+<input type="tel" id="utel">
+<label class="flabel" for="umemo">相談内容・備考</label>
+<textarea id="umemo" placeholder="作りたいもののイメージや、困っていることなど、自由にどうぞ"></textarea>
+
+<h2>7. 内容の確認</h2>
+<div class="summary" id="summary"></div>
+<p class="err" id="err"></p>
+<button class="order" id="orderBtn">この内容で見積りを依頼する（メールが開きます）</button>
+<button class="copy" id="copyBtn">内容をコピーする</button>
+<p class="note">「見積りを依頼する」を押すとメールアプリが開きます。内容を確認して送信してください。画像がある方は、そのメールに添付してください。</p>
+
+</div>
+</main>
+<script>
+var state = { item: "銘板・看板", sizeMode: "指定する", material: "お任せ", design: "お任せ", deadline: "通常", fileName: ""};
+
+function pick(containerId, cb) {
+var box = document.getElementById(containerId);
+box.addEventListener("click", function (e) {
+var t = e.target.closest(".opt"); if (!t) return;
+box.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("sel");});
+t.classList.add("sel"); cb(t.dataset);
+});
+}
+pick("items", function (d) { state.item = d.v; render();});
+pick("sizeMode", function (d) { state.sizeMode = d.v; render();});
+pick("materials", function (d) { state.material = d.v; render();});
+pick("designs", function (d) { state.design = d.v; render();});
+pick("deadlines", function (d) { state.deadline = d.v; render();});
+["sizeH", "sizeW", "moji", "qty", "use", "uname", "company", "umail", "utel", "umemo"].forEach(function (id) {
+document.getElementById(id).addEventListener("input", render);
+});
+document.getElementById("budget").addEventListener("change", render);
+document.getElementById("file").addEventListener("change", function () {
+state.fileName = this.files.length? this.files[0].name: ""; render();
+});
+
+function val(id) { return document.getElementById(id).value.trim();}
+
+function orderText() {
+var lines = [];
+lines.push("");
+lines.push("作りたいもの：" + state.item);
+lines.push("画像：" + (state.fileName? "あり（" + state.fileName + " をメールに添付します）": "なし"));
+if (state.sizeMode === "お任せ・相談") lines.push("サイズ：お任せ・相談");
+else lines.push("サイズ：縦 " + (val("sizeH") || "？") + "mm × 横 " + (val("sizeW") || "？") + "mm");
+lines.push("素材：" + state.material);
+lines.push("デザイン：" + state.design);
+if (val("moji")) lines.push("入れたい文字・ロゴ：" + val("moji"));
+lines.push("数量：" + (val("qty") || "1") + "個");
+lines.push("希望納期：" + state.deadline);
+lines.push("ご予算の目安：" + document.getElementById("budget").value);
+if (val("use")) lines.push("用途：" + val("use"));
+lines.push("お名前：" + (val("uname") || "（未入力）"));
+if (val("company")) lines.push("会社名：" + val("company"));
+lines.push("メール：" + (val("umail") || "（未入力）"));
+if (val("utel")) lines.push("電話：" + val("utel"));
+if (val("umemo")) lines.push("相談内容・備考：" + val("umemo"));
+return lines.join("\n");
+}
+
+function render() {
+document.getElementById("summary").textContent = orderText();
+}
+
+document.getElementById("orderBtn").addEventListener("click", function () {
+var err = "";
+if (!val("uname")) err = "お名前を入力してください。";
+else if (!val("umail")) err = "メールアドレスを入力してください。";
+document.getElementById("err").textContent = err;
+if (err) return;
+var subject = encodeURIComponent("" + val("uname") + "様");
+var body = encodeURIComponent(orderText());
+location.href = "mailto:yama-muse@muse.ai?subject=" + subject + "&body=" + body;
+});
+document.getElementById("copyBtn").addEventListener("click", function () {
+navigator.clipboard && navigator.clipboard.writeText(orderText());
+this.textContent = "コピーしました";
+var b = this; setTimeout(function () { b.textContent = "内容をコピーする";}, 2000);
+});
+
+render();
+</script>
+</body>
+</html>

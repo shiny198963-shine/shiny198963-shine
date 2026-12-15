@@ -74,9 +74,9 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <div class="opt" data-v="中 150×50mm" data-w="375" data-h="125">中<small>150×50mm</small><small>ドア・部屋名・記念プレートに</small></div>
 <div class="opt" data-v="大 200×70mm" data-w="440" data-h="154">大<small>200×70mm</small><small>玄関・店舗案内・文字多めに</small></div>
 </div>
-<label class="flabel" for="qty">数量（10枚まで）</label>
-<input type="number" id="qty" value="1" min="1" max="10" style="max-width:140px"> 枚
-<p class="note">※11枚以上をご希望の場合は、<a href="/estimate-form">何でもお見積りフォーム</a>からご相談ください。</p>
+<label class="flabel" for="qty">数量（5枚まで）</label>
+<input type="number" id="qty" value="1" min="1" max="5" style="max-width:140px"> 枚
+<p class="note">※6枚以上をご希望の場合は、<a href="/estimate-form">何でもお見積りフォーム</a>からご相談ください。</p>
 <h2>3. 裏面の仕上げ</h2>
 <p class="note" style="margin-top:0">裏面は両面テープが標準です。不要な場合は「つけない」を選んでください。</p>
 <div class="toggle" id="tapeOpts">
@@ -201,7 +201,7 @@ document.getElementById("summary").textContent = orderText();
 document.getElementById("orderBtn").addEventListener("click", function () {
 var err = "";
 var qv = parseInt(val("qty"), 10);
-if (isNaN(qv) || qv < 1 || qv > 10) err = "数量は1〜10枚で入力してください。11枚以上はお見積りフォームからご相談ください。";
+if (isNaN(qv) || qv < 1 || qv > 5) err = "数量は1〜5枚で入力してください。6枚以上はお見積りフォームからご相談ください。";
 else if (!val("uname")) err = "お名前を入力してください。";
 else if (!val("umail")) err = "メールアドレスを入力してください。";
 else if (state.mode === "text" &&!val("line1")) err = "1行目の文字を入力してください。";

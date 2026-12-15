@@ -187,7 +187,7 @@ if (!val("uname")) err = "お名前を入力してください。";
 else if (!val("umail")) err = "メールアドレスを入力してください。";
 document.getElementById("err").textContent = err;
 if (err) return;
-var subject = encodeURIComponent("" + val("uname") + "様");
+var subject = encodeURIComponent("【お見積り依頼】" + val("uname") + "様");
 var body = encodeURIComponent(orderText());
 location.href = "mailto:yama-muse@muse.ai?subject=" + subject + "&body=" + body;
 });

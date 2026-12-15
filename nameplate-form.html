@@ -213,7 +213,7 @@ else if (!val("umail")) err = "メールアドレスを入力してください�
 else if (!val("line1")) err = "名札に入れるお名前（1行目）を入力してください。";
 document.getElementById("err").textContent = err;
 if (err) return;
-var subject = encodeURIComponent("" + val("uname") + "様");
+var subject = encodeURIComponent("【名札注文（フルセット）】" + val("uname") + "様");
 var body = encodeURIComponent(orderText());
 location.href = "mailto:yama-muse@muse.ai?subject=" + subject + "&body=" + body;
 });

@@ -158,7 +158,6 @@ function val(id) { return document.getElementById(id).value.trim();}
 
 function orderText() {
 var lines = [];
-lines.push("");
 lines.push("作りたいもの：" + state.item);
 lines.push("画像：" + (state.fileName? "あり（" + state.fileName + " をメールに添付します）": "なし"));
 if (state.sizeMode === "お任せ・相談") lines.push("サイズ：お任せ・相談");

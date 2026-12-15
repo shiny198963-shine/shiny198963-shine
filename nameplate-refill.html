@@ -145,10 +145,10 @@ document.querySelectorAll("#nameFields .name1").forEach(function (el) { prev1.pu
 document.querySelectorAll("#nameFields .name2").forEach(function (el) { prev2.push(el.value);});
 var q = qtyNum(), html = "";
 for (var i = 1; i <= q; i++) {
-var label = q === 1 ? "お名前（1行目）" : i + "人目のお名前（1行目）";
+var label = q === 1 ? "お名前・ローマ字など（1行目）" : i + "人目のお名前・ローマ字など（1行目）";
 html += '<label class="flabel" for="line1-' + i + '">' + label + '</label>'
 + '<input type="text" id="line1-' + i + '" class="name1" placeholder="例：戸塚" maxlength="20">'
-+ '<label class="flabel" for="line2-' + i + '">ローマ字など（2行目・任意）</label>'
++ '<label class="flabel" for="line2-' + i + '">お名前・ローマ字など（2行目・任意）</label>'
 + '<input type="text" id="line2-' + i + '" class="name2" placeholder="例：Totsuka" maxlength="30">';
 }
 document.getElementById("nameFields").innerHTML = html;
@@ -190,7 +190,7 @@ document.getElementById("orderBtn").addEventListener("click", function () {
 var err = "";
 if (!val("uname")) err = "お名前を入力してください。";
 else if (!val("umail")) err = "メールアドレスを入力してください。";
-else { var qv = parseInt(val("qty"), 10); if (isNaN(qv) || qv < 1 || qv > 10) err = "数量は1〜10枚で入力してください。11枚以上はお見積りフォームからご相談ください。"; else { var ns = namesList(); for (var i = 0; i < ns.length; i++) { if (!ns[i].l1) { err = ns.length === 1 ? "名札に入れるお名前（1行目）を入力してください。" : (i + 1) + "人目のお名前（1行目）を入力してください。"; break; } } } }
+else { var qv = parseInt(val("qty"), 10); if (isNaN(qv) || qv < 1 || qv > 10) err = "数量は1〜10枚で入力してください。11枚以上はお見積りフォームからご相談ください。"; else { var ns = namesList(); for (var i = 0; i < ns.length; i++) { if (!ns[i].l1) { err = ns.length === 1 ? "名札に入れるお名前・ローマ字など（1行目）を入力してください。" : (i + 1) + "人目のお名前・ローマ字など（1行目）を入力してください。"; break; } } } }
 document.getElementById("err").textContent = err;
 if (err) return;
 var subject = encodeURIComponent("【名札 追加プレート注文】" + val("uname") + "様");

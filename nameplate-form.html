@@ -69,8 +69,9 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <p class="note">まずはサンプルで実物の質感・色・留め具を確認してから、本注文いただくこともできます。</p>
 <div class="opts" id="orderTypes">
 <div class="opt sel" data-v="本注文">本注文<small>価格は別途ご案内します</small></div>
-<div class="opt" data-v="サンプル注文">サンプル注文<small>名前入りの完成品1個・1,500円（送料込み）</small></div>
+<div class="opt" data-v="サンプル注文">サンプル注文<small>柄入り完成品1個・1,500円（送料込み）</small></div>
 </div>
+<p class="note" id="sampleNote" style="display:none">※サンプルは写真の柄入り完成品（桜柄＋戸塚／Totsuka）そのままをお送りします。名前の変更はできません。土台・表プレートの色と留め具はお選びいただけます。</p>
 
 <h2>プレビュー</h2>
 <div class="preview-box">
@@ -96,7 +97,7 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <div class="opt" data-v="ホワイト" data-c="p-white"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADWAiADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6ENICe1GaTI9agsf1NA5700H86eoPPFMBaOvXtSgHHSl2kZ96QDTjGelIelOx7UEH0oAQdKM88CnBacU5oAjzxmlp23nmjZ7UANzjtSjFLigrQA3tmg9MinbTjFGygBnJpe+aeVJxSbaYCDk4pDTtp9KXGOKAGYP4Uo/lTguKNh9uKAGEdP5UEHH1p+DnkUbTSAbQelP2/pSbaYDMe9Ljnml2elLt4xQA3H50U7acUYzSAbzmlwadtJoCUwGdBS9uf0p22gLQA3ocYoxT9tG3nmi4DMUY7d6dtwaUL1oENANGOadt/Cl20AR0o5HSnbeTS4oAYR60uKftz2pCpFADCKMZp+2jbimAzHWlAPPenBc+1LtoGMAop+2jZSAYQemKD054p+3Ao20AM+tHHpT9tGymA3HFGPzp4HFGKQDADRjFPxRtHegBg4oFPC0YpiG4o70/HFJjmgY0DijBp+ADTW60ANH1penSjFLigAHSlpOKBQBSNMB56U9sdKZkVIhlxOtvEWIyR0qTS71L+AyqCMMV/KszWCTbvg5OO1S+FRjS/X941FyraXNosKAQabnpRj8qCbjs55oBHpSf1pMY+tAXHbgaXcKbSZoAfu9RRuHtTeaKAFzntS5HpTelHpQFxwPfAoJpnSloC47dRuptB5oAduoz7U38TSGgB24+1LupnT1o7460Bcfuo3U0fXNFADt1G7NNNFAC7uelKTik+tGaBi7iOoo3U38qBQA7dRuptL+NAhQ1Aak/KjIoAdnNG7rTQcnpRQAufWgmkFB/WgB2TQCfWm80o/CgBdxo3ZpM0nFADt2KNxJpDSUAO3GjPvSUUAhQT60AnNJS5zQAZzS5NNpe1AIMmlyaTqKKBC5NGaQe1GaBi5oopKbELnHejNJRSGLkiikozQAooJNBozxg0AGaGPHFHalUZ5oACKSnH2pvBqhi4zSfjRS9+lAGex5ycAUwkE8CpWHrzUe3BqQM3ViRbucdBUnhMhtLzj/lo386ZrBItWx+NO8JcaV0wfNahjext59hR1OaDzSZoJFoPFJjmlFAgHSgHtQaKBin1FFJxR39aAD2oz70Ud+tAgzR3NFAPHFABmjvRQPegYdTQfTNHSjtQIT0paP50fWgBaPypB+FL70DQHNFFJ25oGLmjNJnNLQIMc0GjNHWgA9xRz9KKBxQMMCjoaAOKKBBS454pO3NL9KAD8etH6UEUdaACgUYoHNAgHNAo6UUDAUtJ1NFAhcUYoFHSgoOlFHSigQUY96KKAD86MUUfrQIXFBHFIaXrQFhPrS0YooAKKAaOc0AH0o70Y5xij2oGGeaXpRRigApw6dab2pR9KAFNNPWnn6U33qgG0uTSGlx0x0oGUj0OaZwB74pxz6CmHJPNSBn6tj7O2STx0p/hb/kGcj/AJaNUWrHFs+e4p/hTnSQeAfMYUmU9jaB7HmijnpRmmQA5zS/yptLQAtJ16UZ7d6M0ALnHSjOKM+1FAhM0tH1ooGHej6UhooAXPrR2o6/hSfhQgF+v5UZpPxpaBBR2ooA96BhRnNBpeO4oGAoApD1paADvR0oHSg9aACiiigQgpeKPwooAKKXtSZoBhS/jSd6X8KAENLR2pKAFoBPSiigQYFH4UUc9aADoKBzRmigBaM0lFA0L+tFFGaAYZxzRRRmgBRRR3pDnFABmlxRRQFwpOaXNGRigQCjjNHagUAHeiil7UDCikpeetAC4pQf5U005aYIU9KbTzUeecGmMUe9JRz6UE+9AFI8dajNSN04xUbd+akDP1c/6O2MdKXwoMaX1yfMb+dN1jH2VvcU7wox/ssEgf6xqRXQ2utHftQKMflTIDrQBxRgn0ox3oAKD60UCgQUUuPakz7UAFL2pKKBgOnHWgfhSmjtQDDmkB9aO9FAgx9aXmjuaKQBijvQKKYw/CjrR9aAaBh3o7UUUCFNFJRQMWkzQDRQAp6d6Bj3oHNB60CCjNHSg0AGRRil+tHBoAT1o60CjpQAuOKM00HPSnUCDtRR+NFABmijrR6UAHSlpKKADIoo7UvtmgABooHHejNA2HSiijHNAC9qMUdaM+tAB1+tGKKMYFMQUYozQKQAOKOtANFAB3oz6dKKKBi05cU0U5etMBTTDTzTD1pgJ+NL1ooxQMok444qNwakY1Gf1qQM3Vz/AKK/HNS+FOdKHOfnbNRawQLZz1qTwl/yChng+Y3b3qepXQ2elLzSZ/Gg+1USKD+tA9KQfhSj6YoAXmkNFB60iQxR60Hgd+aM4HtTGGe9KaTjFHFABjijvRxmigAP1ozgUUD1oYB/WgUGgUIBaKSg0AKaBRnFH0oAPrRmijNAwBOKKKM8UAHejmgdKXvQIKKDR9aADr60Z7UUUAGeaAOaO/fNHIoAOlBo5ozntQAAY4pRxSdOuKKAF6UoPpSDrR780AHWjFHagfQ0AFBoo6+tAB9RS0nPpS4oASlpOtL1oEH4UetHaigYA0YooyKADtRR9KPzNABRS/jR2oAKKT+VLQAdKKM+1JigBacvJpvH405eo5oAU8U09ac3vSUwEoJoz70Y/KmMoHBxTDTzx3phOc1IGdqo/wBFf36ipfC//IKHX77Dke9RasAbdsnHFSeFcnSVJH8bfzpdR9DYzR9RQeKOtMQo6c0HrjNJS0MAHPBo7/Sijp0pCDvRjPTmjOKDmmAg9aWikFAwpRR+lJnnrQSKRijoKCMUnWgYpozSUuKADrkUUUCgBcUflQPwooGGcdKKOlJQIWjqKKOvtQFwFFFB9qBhmjtRyKWgAzSDrQKKBCn8aM9KOlHXtQAd+aOKUUh4oELj8KT+VA6cUZoGLQKOopKBCmik+tLQNAPSjmg8GigGHX0pe3Wkx1oHsKACjpRQKAQvXn1opKM5oAUUZwKDxSZoGL3oo/KigQtHXrSUd6AFozQTRmgBKOlFL+FAAR6U5eoptOXrQA5qbzTmNNzTGJR/OgUcYpgUCDnntTPzzT3HvUf6VIMz9Yx9mbPpUnhbnSl6/fb+dQ6x/wAe7c4zVjwtxpCDORvb881I+hrDijoaKPpVCDNL1pM0Z9qAFx9aD04zRRkUhAPejrSZpO9MYvOeopc8U00ueKLgA7n9aOgpC3NLuz2ouAvFGKTNJuz0ouId2pM49Kbn0o3daLgPzg0lNz3xRmi4DhilzTM0ucnFFwHZzS02loAXtR1o4ooEBpaSlHFAwGO1JRzRQMXr3opBml5oEFAooHNAwxQM96KD9aBBijpRz2peKAEpfakpe9ABik6UdOtFArC5o9R1o70fWgA9qKM/lR+NAxaTFFA4oAP50ClFJnBoELnNFJSjk0DCjvRj16UUBYKKUUlABS568Ck7UfSgQuMUUCgUDDrSqOhpBTlpghzdM0ynnAzTaYxBQaQ9aXtQBQPNRkD1qUjFMIGeRipGZesAfZ2ySKseGMjSl4x8xwDVfWx+4bqan8L5GkJwfvN/Op6jexr568UZoH40gPtVEC5oxjrR1NHNAwxiiikzQAE0ZpCaQAj60gFyfWjNHTpzRxmgA9+KOg5oGcUZ5oAOtIeevag0p9qAD0xR6nik5o9DzQAuc9aCaTig0AApelIOBRknigB+ecUopmacD60CFz70oPNIOeTSnFMAzgdOtHSjmjFAB2oo6UoFAWEpe9JR0oAWgmjpSDk0ALjrQcAUHr3ozQFgBoozz3paAEGaXpSD86UUAHrSDpS96KAD8qAe9IKXNAg9uaP0pKXpQMDRnJpfekoADRiijvQAe1KKKOhoAB9KWkooGHWl9qT8KO/SgQe9KKTOO1GKAF60CkpaAYooHBpPajd2NADyeKaT+tLxjjpTc4zVDCjPtSZ96DkGgCoT7UhXNO700NnPtUjMzWot1q2M0vh+5trfTUikniRgSSC4B61flhDqQcc1mT6RDK5JVcnrxUsa1VjUOoWYGftMI/4GKDqFmOPtcHPfeKxf7Ch6bVx9KF8P264wiqM9gKLsXKja/tKzA5u7fH++Kb/adkB/x9wD/toKyf7BhHRQefSnDQYP7q/980XY7I0zq1jnH2yAf8DFIdVsQMm8t/8AvsVn/wBhwgfdUHp07Uh0WIc4x9BRdhyo0DrOnD/l9t8f74pRq+nn/l9g6f3xWc+iRMOR+lKuiRAdSM0rsOVF86xp4bb9shz2+cUh1nTlPzXsAPpuFUX0WIgZH404aJDnO3oOhFF2HKi6dY0/AIvIcH/apP7Z0/g/bIvzqmdGh/uD8qBo0Xpz6UXYrItjWtOP/L5Ceefm6UHWtO/5/Ivzqp/ZEWTkE0f2NFjoc0XY7ItDXNOOCLuPBo/t3TB1u0/Wqq6PF3H9KcukwZwV57Uwsiwdd01f+XpPyNN/t7TScC6Q846H/Co/7IhJHBB+tCaVH2/lRqDSJf7e00cG5Uf8BP8AhR/b+m44ul/75P8AhUX9kRDI20p0qLP3fxo1BpD/APhINNPS5U/RT/hR/wAJDpo/5ec/RD/hUZ0mLrjn1oGkw4xjn1o1FZEg8R6b/wA/B+mxv8KU+I9OA/1zc/7Df4VF/ZUQOQtL/ZkXdcj0o1HZEn/CR6fwPMf/AL9tSnxHp2D+8kGP+mbf4Uw6XHn7vXtQNLix93pT1FoO/wCEl0/j95Ic/wDTNv8ACgeJdPY43y/9+m/wpp0yLoAaP7MiH8OTRqOyHDxJp5XO6b/v01J/wkunkfem/wC/bf4UDTo1XhQKUabDn7vNL3hNIP8AhI7H0nI9ozQPElgTx5/H/TM0f2dHnG0fjR9gi7J9aNQ0D/hJLHn5bj/v0aQeJ7Jui3GB/wBMzTzp8WB8uDSf2dCo+4Pyo1HoIPElmf8Alncj/tmaD4js84EVyfpH/wDXp/8AZ8a4woxSfYIs/cAo1BpEf/CTWfaG6+nl/wD16D4ltupguvwj/wDr1L9gixnYKBp0XXYBR7waEQ8T2wH/AB7Xf/fA/wAaT/hJ7fB/0a6+mwc/rU/9nQ/3B+VJ9gh67Fz9KPeD3SAeJ7bj/RbrP+6OP1pf+Ent/wDn1uz7bAP61MbCLGNi/lSixjJ5UHHH0p6isiH/AISWE5/0S64/2R/jSHxNCOBZXh/Bf/iqsfYouMIOPUUn2GIt9wUWYe6Vx4niBx9iuvyX/Gl/4SROP9Busdz8v+NWBYxqCAoo+xxEEFR7cUajVit/wkq54sLrHblf8aP+El7/ANn3P5r/AI1ZWyjGPlBHvTjZxj+AflRqHu32KY8SknH9n3GD33L/AI0v/CSHp9gmz/vLirn2SMfwj8qDaRk8oOB0xRqDcehU/wCEibGTYS+3zik/4SOQ9NPlx/virn2WP+4v5Uv2WP8AuijUSsU/+EilGf8AiXvj/roKQ+IZscae/wD38FXfskZP3FpVtEHRBiizDQpf2/cAc6ew9/MB/pSf8JBcknGnH8Zf/rVoC2Tso6+lAtYxnCAGjUPdKJ1+5zj+zue/73/61NOv3I/5cB06+b/9atHyE4+UUn2ZM/cAosw0KB128K5Fgg+sv/1qkh1a8nBSSyRAeM+aT/Srgtk5O0flTkgUdFA+lFguiWJ/3YBGMU/OaYoAHAxTvpVIQ7270hGDSBjS5NMCoMnigAEmgE55PFKOT71IxCOOgNGwdacBz1oHTpQA0rg560eWOeKdRnrmgQ3bS454pQM9KUcH1oATbnFBUUoJFBoGNC596XZ7ClH1xS44680CG7QPQ0hGDjFOPBwOtGO/FADdtLtz1yMU4Dn0NHIJ5oAZt9KNv4U4c9Kd+FAEewDgfpS7cUuM5GadjimA3b6UmKd+P4Uh9aQAQDik2jNLmnUAN2j8aNopx9aPb+tADdoyabtqT8KQ8e9ADcD8aUKMng0oxSjpx+dADSOe9KF9QMUv9KKYDdo/OgKOnNOx/wDrpc+tIBu0A5oK4NOxSH60AIRSY7UuPU0frQAYyelG2ncYPak/H8aAE25GeKUjA60oHvzQf60AJ2oC804fypOhoAAAKaVwafTT19aYBt/CjbTsUDH/AOugBoUCjA/+tTutHFADcD3o7ilxnpQRjmkAhGaAPenUUAJgUAdKU0fjQAhpQOAOaAPzpf51QAB6UY79KB1pSenpSAQjtSEU4YGaADSATFKOnpRt9RSjAoAMZoFHejqelMAPFAopfpSAqgGjHTmlP0ox70DAnAo5OfSlB46UFfegTEweaM96UjFIOOp5oGBJxQMY4pcZHSjAx0waBBz3pO9Oxz60nU9KBgDjtSgg0Yo5BoEJkk+1GM/nShe9G3nigAoOenQ0p64pPrQAUdeeaX6Yo570wEJ5470p4HQClxnFIcDNIBMdetJ+FKDk+uaCBnGaAEHTGKcM4ApPqaBkkUABGD1oOMdqXrSFRnmgAHT1FHC/zpfpSHr9OtAAOeRS5x3ox3/WgDr1oAOMc0dqDxRjIoAB0oPTpRijHagA69aOlL+FIQM80AHX1o70DrRimAZIoJBxTlHtSEZOKQBnn6UnUUvT3oxigBAaXNBFIeOtAC80mcdelAPOaBTAXt3oz9KXj6UmPTpQAHgdc0ZzRS4yKYCA8cGlyDQegpD61ICkj3pCTkUc0UALn0o3ZGO9JwaX6YoABzxSjIpOn+FLnIpgLnikzxSUv50AApc5oAwaQc9KAHZ+lJ3yaKSgBSRml/Gm+/FKDz2oAdSH60etA55pAVweKD2pDSexoGPz9KM9e9IOFooEGecf1pcgdqQ896XOaBhg5yKXNIScUDg0ALjHvRx3ozzjrSd+9Ahcg8ZHFKTmmAc5xzSnOMA5oAUUv4UmccUE44zTAUdetKPbmkB70AkDrzSAUc9aU00Hrzmlz70AIRS4zSevvRyKAE6c8Zo/nSnsOOKQmgAIPtSge1A5peR2oAP50Y45PJo/nQenFACcetAODzQc560nU5yaAHY4oHFIM8dqCM0AKeOKD1pCaUntQAUdfY0nbFL060AGOtGBSZzTuvFACd80UoozxQAmc0maXPr+lJjIoAcOee9BpvSgfpQAooIzQAeKBnnjn60wD8KOM9M0c0ZANAC/Wik59BRyeRmgBR1oHTFHekoYC57UtJ1PFLSASjrR1NIeMAUAFLjnik6Y+tOwKYCD2oGOlLSEDigBR0xmjtQcDtQOnpQAUvNJx9KKQDqTvRmjoxxnFMA/CjvQKKYCn2o/OkBNLk+nFAFfHuaQ9h3ooqRi9KCcGiigBQMjNAAxRRQAdKUjAoooACMYpcdaKKBCYyKXGMYoooAQevakABJoooAcBzmgDNFFAB16cUHpRRQAFeQM0H+uKKKAAqaMdKKKAFIwKXoCKKKYAKTqaKKQARg4pO+KKKAF7+5ooooAKT7xxRRQAopMAjvRRQAoXtS9KKKADNJnkUUUDA4FAGTiiigQYoxRRQAmKWiimApIzig8j3oooAXbgZoxiiikAHjmkzmiigBc8ZoxxRRQAgGBRRRQAgHJp2c0UUAJThyMjpRRQA32oFFFMB2OKQ8UUUwFAFGMnmiigAxSketFFIAXHNH9aKKYH//Z" alt="白色プレート">ホワイト</div>
 </div>
 
-<h2>3. 文字を入れる</h2>
+<h2 id="textHeading">3. 文字を入れる</h2>
 <div id="designBlock">
 <label class="flabel">デザイン</label>
 <div class="opts" id="designs">
@@ -109,12 +110,14 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <input type="number" id="qty" value="1" min="1" max="10" style="max-width:140px"> 個
 <p class="note" id="qtyNote">※11個以上をご希望の場合は、<a href="/estimate-form">何でもお見積りフォーム</a>からご相談ください。</p>
 <div id="nameFields"></div>
+<div id="fontBlock">
 <label class="flabel" for="font">書体えらぶ</label>
 <select id="font">
 <option value="f-gothic" data-v="ゴシック体">ゴシック体</option>
 <option value="f-mincho" data-v="明朝体">明朝体</option>
 <option value="f-maru" data-v="丸ゴシック体">丸ゴシック体</option>
 </select>
+</div>
 
 <h2>4. 留め具えらぶ</h2>
 <div class="opts" id="fasteners">
@@ -204,10 +207,16 @@ document.getElementById("qtyLabel").textContent = sample ? "数量（サンプ�
 document.getElementById("qtyNote").style.display = sample ? "none" : "";
 document.getElementById("designBlock").style.display = sample ? "none" : "";
 document.getElementById("epoxyBlock").style.display = sample ? "none" : "";
+document.getElementById("nameFields").style.display = sample ? "none" : "";
+document.getElementById("fontBlock").style.display = sample ? "none" : "";
+document.getElementById("sampleNote").style.display = sample ? "" : "none";
+document.getElementById("textHeading").textContent = sample ? "3. 数量" : "3. 文字を入れる";
 if (sample) {
-state.design = "文字のみ";
+state.design = "サンプルデザイン（桜柄＋戸塚）";
 document.querySelectorAll("#designs .opt").forEach(function (o) { o.classList.toggle("sel", o.dataset.v === "文字のみ");});
 document.getElementById("epoxy").checked = false;
+} else if (state.design.indexOf("サンプルデザイン") === 0) {
+state.design = "文字のみ";
 }
 document.getElementById("priceLine").textContent = sample ? "価格：1,500円（送料込み）" : "価格：金額は別途ご案内します ＋ 送料";
 renderNameFields();
@@ -217,14 +226,18 @@ renderNameFields();
 
 function orderText() {
 var lines = [];
-lines.push("注文種別：" + state.orderType + (state.orderType === "サンプル注文" ? "（名前入りの完成品1個）" : ""));
+lines.push("注文種別：" + state.orderType + (state.orderType === "サンプル注文" ? "（柄入り完成品1個）" : ""));
 lines.push("土台：" + state.base);
 lines.push("表プレート：" + state.plate);
 lines.push("デザイン：" + state.design);
+if (state.orderType === "サンプル注文") {
+lines.push("サンプル内容：桜柄＋戸塚 / Totsuka（名前変更不可）");
+} else {
 var ns = namesList();
 if (ns.length === 1) { lines.push("文字（1行目）：" + (ns[0].l1 || "（未入力）")); if (ns[0].l2) lines.push("文字（2行目）：" + ns[0].l2); }
 else ns.forEach(function (n, i) { lines.push((i + 1) + "人目：" + (n.l1 || "（未入力）") + (n.l2 ? " / " + n.l2 : ""));});
 lines.push("書体：" + state.font);
+}
 lines.push("留め具：" + state.fastener);
 if (document.getElementById("epoxy").checked) lines.push("追加オプション：エポもり加工");
 lines.push("数量：" + (val("qty") || "1") + "個");
@@ -239,8 +252,8 @@ function render() {
 document.getElementById("frame").className = "frame " + state.baseClass;
 var badge = document.getElementById("badge");
 badge.className = "badge " + state.plateClass + " " + state.fontClass;
-document.getElementById("pv1").textContent = val("line1-1") || "（お名前）";
-document.getElementById("pv2").textContent = val("line2-1");
+document.getElementById("pv1").textContent = state.orderType === "サンプル注文" ? "戸塚" : (val("line1-1") || "（お名前）");
+document.getElementById("pv2").textContent = state.orderType === "サンプル注文" ? "Totsuka" : val("line2-1");
 var meta = (state.orderType === "サンプル注文" ? "サンプル注文（1,500円・送料込み） ／ " : "") + "土台：" + state.base + " ／ プレート：" + state.plate + " ／ デザイン：" + state.design + " ／ 留め具：" + state.fastener;
 if (document.getElementById("epoxy").checked) meta += " ／ エポもり加工";
 document.getElementById("pvMeta").textContent = meta;
@@ -251,7 +264,7 @@ document.getElementById("orderBtn").addEventListener("click", function () {
 var err = "";
 if (!val("uname")) err = "お名前を入力してください。";
 else if (!val("umail")) err = "メールアドレスを入力してください。";
-else { var qv = parseInt(val("qty"), 10); if (isNaN(qv) || qv < 1 || qv > 10) err = "数量は1〜10個で入力してください。11個以上はお見積りフォームからご相談ください。"; else { var ns = namesList(); for (var i = 0; i < ns.length; i++) { if (!ns[i].l1) { err = ns.length === 1 ? "名札に入れるお名前（1行目）を入力してください。" : (i + 1) + "人目のお名前（1行目）を入力してください。"; break; } } } }
+else { var qv = parseInt(val("qty"), 10); if (isNaN(qv) || qv < 1 || qv > 10) err = "数量は1〜10個で入力してください。11個以上はお見積りフォームからご相談ください。"; else if (state.orderType !== "サンプル注文") { var ns = namesList(); for (var i = 0; i < ns.length; i++) { if (!ns[i].l1) { err = ns.length === 1 ? "名札に入れるお名前（1行目）を入力してください。" : (i + 1) + "人目のお名前（1行目）を入力してください。"; break; } } } }
 document.getElementById("err").textContent = err;
 if (err) return;
 var subject = encodeURIComponent((state.orderType === "サンプル注文" ? "【名札サンプル注文】" : "【名札注文（フルセット）】") + val("uname") + "様");

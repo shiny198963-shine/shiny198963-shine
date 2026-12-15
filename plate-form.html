@@ -121,7 +121,7 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <textarea id="umemo" placeholder="ご希望があればどうぞ"></textarea>
 
 <h2>6. 注文内容の確認</h2>
-<p class="price">価格：一律 5,000円（1枚）＋ 送料</p>
+<p class="price">価格：一律 5,500円（税込・1枚）＋ 送料</p>
 <p class="note">【完成イメージの事前確認】ご注文後、製作前に完成イメージをお送りします。内容をご確認いただき、OKをいただいてから製作しますのでご安心ください。</p>
 <p class="note">【納期の目安】完成イメージのご確認をいただいてから製作に入ります。発送までの目安は、確認のメールにてご案内します。</p>
 <div class="summary" id="summary"></div>
@@ -180,7 +180,7 @@ lines.push("書体：" + state.font);
 lines.push("データ入稿：" + (state.fileName || "（ファイル未選択）") + " ※メールに添付します");
 }
 var q = parseInt(val("qty") || "1", 10); if (isNaN(q) || q < 1) q = 1;
-lines.push("価格：5,000円 × " + q + "枚 = " + (5000 * q).toLocaleString() + "円 ＋ 送料");
+lines.push("価格：5,500円（税込） × " + q + "枚 = " + (5500 * q).toLocaleString() + "円（税込） ＋ 送料");
 lines.push("お名前：" + (val("uname") || "（未入力）"));
 lines.push("メール：" + (val("umail") || "（未入力）"));
 if (val("umemo")) lines.push("備考：" + val("umemo"));

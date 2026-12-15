@@ -83,9 +83,6 @@ button.copy { display: block; width: 100%; margin-top: 10px; padding: 10px; font
 <div class="opt sel" data-v="つける（標準）">両面テープ：つける（標準）</div>
 <div class="opt" data-v="つけない">両面テープ：つけない</div>
 </div>
-<label class="flabel">追加オプション（任意）</label>
-<label style="display:block;margin:6px 0"><input type="checkbox" class="optcheck" value="クリップ"> クリップ</label>
-<label style="display:block;margin:6px 0"><input type="checkbox" class="optcheck" value="挟み込みベロ"> 挟み込みベロ</label>
 
 <h2>4. 文字を入れる／データ入稿</h2>
 <p class="note" style="margin-top:0">※文字・ロゴはインクジェット印刷仕上げです（彫刻ではありません）。細かい文字やロゴも再現しやすいのが特長です。</p>
@@ -156,7 +153,6 @@ document.getElementById("dataMode").style.display = d.v === "data"? "": "none";
 render();
 });
 pick("tapeOpts", function (d) { state.tape = d.v; render();});
-document.querySelectorAll(".optcheck").forEach(function (c) { c.addEventListener("change", render);});
 document.getElementById("font").addEventListener("change", function () {
 var o = this.options[this.selectedIndex];
 state.font = o.dataset.v; state.fontClass = o.value; render();
@@ -177,9 +173,6 @@ lines.push("素材：真鍮（色：" + state.color + "）");
 lines.push("サイズ：" + state.size);
 lines.push("数量：" + (val("qty") || "1") + "枚");
 lines.push("裏面テープ：" + state.tape);
-var opts = [];
-document.querySelectorAll(".optcheck").forEach(function (c) { if (c.checked) opts.push(c.value);});
-if (opts.length) lines.push("追加オプション：" + opts.join("、"));
 if (state.mode === "text") {
 lines.push("文字（1行目）：" + (val("line1") || "（未入力）"));
 if (val("line2")) lines.push("文字（2行目）：" + val("line2"));
